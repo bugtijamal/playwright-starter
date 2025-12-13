@@ -9,6 +9,7 @@ import { extractfromSecondVarialble } from "../functions/extract-from-second-var
 
 export default async(page:Page,stepName:string):Promise<void> => {
 const value = extractfromVarialble(stepName);
-const locator = extractfromSecondVarialble(stepName)
-await page.locator(getElementById(locator)).fill(value)
+const locator = extractfromSecondVarialble(stepName);
+await page.locator(getElementById(locator)).fill(value);
+
 }

@@ -5,12 +5,9 @@ import { parseCliArgs } from './cli-parser';
 
 const args = parseCliArgs();
 
-// Only show warnings once (in main process)
-const silent = !!process.env.CONFIG_ALREADY_DISPLAYED;
-
 export const parsedConfig: ParsedConfig = {
-  env: env(args.env, silent),
-  user: user(args.user, silent),
+  env: env(args.env),
+  user: user(args.user),
   showConfig: args.showConfig,
   timeout: {
     ...(args.longTimeout && { longTimeout: Number(args.longTimeout) }),

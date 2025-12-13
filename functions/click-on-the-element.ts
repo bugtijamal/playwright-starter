@@ -1,16 +1,19 @@
-import { Page } from "@playwright/test"
+import { Page ,Locator} from "@playwright/test"
+
 
 export const clickElement = async(page:Page,selector:string): Promise<void> =>{
-    if(await page.locator(selector).count()){
-    if(await page.locator(selector).count() > 1){
-        await page.locator(selector).nth(0).scrollIntoViewIfNeeded()
-        await page.locator(selector).nth(0).hover()
-        await page.locator(selector).nth(0).click()
+    const element = await page.locator(selector).isVisible()
+    const elementCount = await page.locator(selector).count()
+    if(element && elementCount> 1){
+        await page.locator(selector).first().scrollIntoViewIfNeeded();
+        await page.locator(selector).first().click();
+    }
+    else if(element && elementCount == 1){ 
+      await page.locator(selector).scrollIntoViewIfNeeded();
+      await page.locator(selector).click();
     }
     else{
-        await page.locator(selector).scrollIntoViewIfNeeded()
-        await page.locator(selector).hover()
-        await page.locator(selector).click()
+        throw new Error( 'No element with given locator: ' + selector)
+       
     }
-}
 }

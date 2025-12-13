@@ -1,7 +1,7 @@
 {
   "name": "playwright-starters",
   "version": "1.0.0",
-  "description": "",
+  "description": "playwright-starters",
   "main": "index.js",
   "scripts": {
     "build-step-mappings": "ts-node step-mappings/generator",
@@ -9,12 +9,10 @@
     "eslint-fix": "eslint ./ --ext .js,.ts,.tsx --fix",
     "lint": "eslint ./ --ext .js,.ts --format visualstudio --no-color --max-warnings 10 --report-unused-disable-directives --ignore-pattern 'coverage/*' --ignore-pattern 'node_modules/*'",
     "prebuild": "rimraf build",
-    "prettier-check": "prettier --list-different \"./**/*.ts\"",
-    "prettier-format": "prettier --write \"./**/*.ts\"",
     "report": "ts-node report-generator.ts",
     "tsc:init": "tsc --init",
     "tsc": "tsc",
-    "test": "(export ENV=local USER=jamal MAX=1 ACTION_TIMEOUT=50000 --reporter=junit; playwright test --project=chromium --headed --retries=0 --max-failures=1)",
+    "test": "ENV=local USER_LOGIN=user2@example.com npx playwright test --project=chromium --headed --max-failures=5 --workers=2",
     "test:headless": "ENV=local && playwright test --project=chromium --workers=1",
     "test:ui": "ENV=local && playwright test --project=chromium --ui"
   },

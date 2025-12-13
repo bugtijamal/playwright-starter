@@ -14,22 +14,20 @@ export const personas: UserInfo[] = [
 
 const userLogins = personas.map((p) => p.login);
 
-export function user(login: string | undefined, silent = false): UserInfo | undefined {
-  if (!login) {
-    if (!silent) {
+export function user(login: string | undefined): UserInfo | undefined {
+  if (login === undefined) {
       console.warn(
         `User login is undefined. Available logins are: ${userLogins.join(',')}.
     (You can add to the command-line: --user=${userLogins[0]})`
       );
-    }
     return undefined;
   }
 
   const found = personas.find((p) => p.login === login);
 
-  if (!found && !silent) {
-    console.warn(`User "${login}" not found. Available: ${userLogins.join(',')}`);
-  }
-
+  if (found) {
   return found;
+  }
+console.warn(`User "${login}" not found. Available: ${userLogins.join(',')}`);
+return undefined
 }

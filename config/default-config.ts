@@ -1,11 +1,10 @@
 import { Config } from './config.interface';
-import { env } from './environments';
+import { env, TargetEnvironment } from './environments';
 import { user } from './personas';
-
-// Use silent=true to avoid duplicate warnings
+const environment:TargetEnvironment = process.env.ENV! as TargetEnvironment
 export const defaultConfig: Config = {
-  env: env(process.env.ENV, true),
-  user: user('user1@example.com', true),
+  env: env(environment),
+  user: user('user1@example.com'),
   showConfig: true,
   timeout: {
     // Custom timeouts
