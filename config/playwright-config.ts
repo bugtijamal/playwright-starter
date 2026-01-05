@@ -6,13 +6,12 @@ const config: Config = {
   ...defaultConfig,
   ...(parsedConfig.env && { env: parsedConfig.env }),
   ...(parsedConfig.user && { user: parsedConfig.user }),
-  ...(parsedConfig.showConfig !== undefined && { showConfig: parsedConfig.showConfig }),
+  ...(parsedConfig.showConfig && { showConfig: parsedConfig.showConfig }),
   timeout: {
     ...defaultConfig.timeout,
     ...parsedConfig.timeout,
   },
 };
-
 // Display config only once
 if (config.showConfig && !process.env.CONFIG_ALREADY_DISPLAYED) {
   process.env.CONFIG_ALREADY_DISPLAYED = 'true';

@@ -1,4 +1,4 @@
-export type TargetEnvironment = 'local' | 'qaPractice' | 'uat1' | 'uat2' | 'prod';
+export type TargetEnvironment = 'local' | 'qaPractice' | 'expandtesting' | 'uat2' | 'prod';
 
 export interface EnvInfo {
   name: TargetEnvironment;
@@ -8,7 +8,7 @@ export interface EnvInfo {
 export const environments: EnvInfo[] = [
   { name: 'local', url: 'https://playwright.dev/' },
   { name: 'qaPractice', url: 'https://www.qa-practice.com//'},
-  { name: 'uat1', url: 'http://uat1.my-company.com' },
+  { name: 'expandtesting', url: 'https://practice.expandtesting.com/login' },
   { name: 'uat2', url: 'http://uat2.my-company.com' },
   { name: 'prod', url: 'http://prod.my-company.com' },
 ];

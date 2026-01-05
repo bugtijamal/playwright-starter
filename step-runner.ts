@@ -1,5 +1,6 @@
 
 import {
+  AndStep,
   ButStep,
   butStepMappings,
   GivenStep,
@@ -20,7 +21,6 @@ enum StepLabel {
 }
 
 const ctx ={ canExecute: true, hasLoggedFirstStep: false };
- let currentPage: Page | null = null;
  let hasLoggedFirstStep = false? true:false
 
 
@@ -39,31 +39,6 @@ function showSuccess(stepName: string, stepLabel: StepLabel): void {
   console.log(`${BoldGreen}✓${Reset} ${stepLabel} ${stepName}`);
 }
 
-export async function createPageForSteps(page: Page): Promise<void> {
-  currentPage = page;
-  hasLoggedFirstStep = false;
-  ctx.canExecute = true;
-}
-
-export async function clearStepsPage(): Promise<void> {
-  currentPage = null
-}
-
-function getPageOrThrow(): Page {
-  if (!currentPage) {
-    throw new Error(
-      "Step runner not initialized. Ensure you call 'createPageForSteps(page)' in test.beforeEach() and 'clearStepsPage()' in test.afterEach()."
-    );
-  }
-  
-  // if (currentPage.isClosed()) {
-  //   throw new Error(
-  //     "Page is closed. Ensure 'createPageForSteps(page)' is called with a fresh page in test.beforeEach()."
-  //   );
-  // }
-  
-  return currentPage;
-}
 
 async function executeStep(
   page: Page,
@@ -86,47 +61,55 @@ async function executeStep(
 }
 
 async function executeBoundStep(
+  page:Page,
   stepName: GivenStep | WhenStep | ThenStep | ButStep,
   stepMappings: StepMappings,
   stepLabel: StepLabel,
 ): Promise<void> {
-  const page = getPageOrThrow();
-  await executeStep(page, stepName, stepMappings, stepLabel);
+  const foundStep = stepMappings[stepName];
+  if (typeof foundStep === 'function') {
+    await foundStep(page, stepName as string);
+    showSuccess(stepName, stepLabel);
+    return;
+  }
+  
+  throw new Error(`Step "${stepName}" is not mapped to an executable code.`);
+}
+type StepFunction = (stepName: string,page: Page) => Promise<void>;
+
+export const given:StepFunction = async (stepName: string, page: Page) => {
+  await executeBoundStep(page, stepName as GivenStep, givenStepMappings, StepLabel.Given);
 }
 
-export async function given(stepName: GivenStep): Promise<void> {
-  await executeBoundStep(stepName, givenStepMappings, StepLabel.Given);
+export const when:StepFunction = async(stepName: string, page: Page): Promise<void> =>{
+  await executeBoundStep(page, stepName as WhenStep, whenStepMappings, StepLabel.When);
 }
 
-export async function when(stepName: WhenStep): Promise<void> {
-  await executeBoundStep(stepName, whenStepMappings, StepLabel.When);
+export const then:StepFunction = async(stepName: string, page: Page): Promise<void>  =>{
+  await executeBoundStep(page, stepName as ThenStep, thenStepMappings, StepLabel.Then);
 }
 
-export async function then(stepName: ThenStep): Promise<void> {
-  await executeBoundStep(stepName, thenStepMappings, StepLabel.Then);
+export const but:StepFunction = async(stepName: string, page: Page): Promise<void> =>{
+  await executeBoundStep(page, stepName as ButStep, butStepMappings, StepLabel.But);
 }
 
-export async function but(stepName: ButStep): Promise<void> {
-  await executeBoundStep(stepName, butStepMappings, StepLabel.But);
-}
-
-export async function and(stepName: GivenStep | WhenStep | ThenStep | ButStep): Promise<void> {
-  ensureThat(stepName).isNotAmbiguous();
+export const and:StepFunction = async(stepName: string, page: Page): Promise<void> => {
+  ensureThat(stepName as unknown as GivenStep | WhenStep | ThenStep | ButStep).isNotAmbiguous();
 
   if (givenStepMappings[stepName as GivenStep]) {
-    return executeBoundStep(stepName, givenStepMappings, StepLabel.And);
-  }
+    return executeBoundStep(page, stepName as GivenStep, givenStepMappings, StepLabel.And);
+  } 
 
   if (whenStepMappings[stepName as WhenStep]) {
-    return executeBoundStep(stepName, whenStepMappings, StepLabel.And);
+    return executeBoundStep(page, stepName as WhenStep, whenStepMappings, StepLabel.And);
   }
 
   if (thenStepMappings[stepName as ThenStep]) {
-    return executeBoundStep(stepName, thenStepMappings, StepLabel.And);
+    return executeBoundStep(page, stepName as ThenStep, thenStepMappings, StepLabel.And);
   }
 
   if (butStepMappings[stepName as ButStep]) {
-    return executeBoundStep(stepName, butStepMappings, StepLabel.And);
+    return executeBoundStep(page, stepName as ButStep, butStepMappings, StepLabel.And);
   }
 
   throw new Error(`Step "${stepName}" is not mapped to an executable code.`);

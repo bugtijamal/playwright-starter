@@ -8,7 +8,6 @@ export function parseCliArgs(): CLIArgs {
     
     // Booleans
     showConfig: process.env.SHOW_CONFIG?.trim() === 'true',
-
     // Numbers (trim before casting later)
     longTimeout: process.env.LONG_TIMEOUT?.trim(),
     shortTimeout: process.env.SHORT_TIMEOUT?.trim(),

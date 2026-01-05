@@ -12,7 +12,7 @@
     "report": "ts-node report-generator.ts",
     "tsc:init": "tsc --init",
     "tsc": "tsc",
-    "test": "ENV=local USER_LOGIN=user2@example.com npx playwright test --project=chromium --headed --max-failures=5 --workers=2",
+    "test": "ENV=expandtesting USER_LOGIN=user2@example.com npx playwright test --project=chromium --max-failures=5 --workers=1 --headed",
     "test:headless": "ENV=local && playwright test --project=chromium --workers=1",
     "test:ui": "ENV=local && playwright test --project=chromium --ui"
   },

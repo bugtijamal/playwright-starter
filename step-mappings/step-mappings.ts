@@ -7,27 +7,24 @@ export const getStartGivenStepMappings = {
 };
 export type GivenStep = keyof typeof getStartGivenStepMappings;
 export const getStartWhenStepMappings = {
-  "Check 'Get started' button is displayed":steps.checkElementWithXxxLinkgDisplayed,
-  "Click on the button with 'Installation' text": steps.clickElementLinkByXxxText,
-  "Click on the 'navbar__brand' button": steps.clickElementByXxxClassName,
-  "Click on the button with text 'Annotations'":steps.clickElementLinkByXxxText,
-  "Click on the 'DocSearch-Button' button":steps.clickElementByXxxClassName,
-  "Click on the button with 'Projects' text":steps.clickElementLinkByXxxText,
+
+  "Click on button with 'Logout' text":steps.clickElementLinkByXxxText,
+  "Click on the link with 'Form Validation'":steps.clickOnTheXxxLinkElement,
+  "Click on the 'Form Validation' heading element":steps.clickXxxHeadingElement,
+  "Select 'cash on delivery' option in the 'payment' select by name":steps.selectXxxOptionInXxxSelectByName
 
 };
 export type WhenStep = keyof typeof getStartWhenStepMappings;
 export const getStartThenStepMappings = {
-"Click on the button with 'Get started' button": steps.clickElementLinkByXxxText,
-"Click on the button with 'Installation' text": steps.clickElementLinkByXxxText,
-"Click on the button with 'Actions' text":steps.clickElementLinkByXxxText,
-"Type 'API testing' into the 'docsearch-input'":steps.typeIntoTheWithXxxIdInput,
-"Click on the button with 'configaration' text":steps.clickElementLinkByXxxText,
-"Click on the button with class 'DocSearch-Hit'":steps.clickElementByXxxClassName,
-"Check element with text 'API testing' is displayed":steps.checkElementWithXxxHeadingDisplayed,
-"Check element with text 'Projects' is displayed":steps.checkElementWithXxxHeadingDisplayed,
-"Click on button with 'Locators' text":steps.clickElementLinkByXxxText,
-"Click on the 'docsearch-hits0-item-0' elemet":steps.clickElementByXxxId,
-"Click on the '.DocSearch-Hit-title' and 'API Testing' text":steps.clickElementXxxClassAndXxxText,
+"Click on the 'examples-dropdown' elemet":steps.clickElementByXxxId,
+"Click on the 'Examples' button":steps.clickElementWithXxxText,
+"Click on the 'Register' button":steps.clickElementWithXxxText,
+"Click on the 'dropdown-toggle' and 'Demos' text":steps.clickElementXxxClassAndXxxText,
+"Click on the button with 'dropdown-item' class":steps.clickElementByXxxClassName,
+"Type 'Jamal' into the 'Contact Name'":steps.fillXxxInputByLable,
+"Type '014-5651441' into the 'Contact number'":steps.fillXxxInputByLable,
+"Type '2026-12-05' into the 'pickupdate'":steps.fillXxxOntoxxxElementByName,
+"Check the element with 'Thank you for validating your ticket' text is displayed":steps.checkTheElementWithXxxTextIsDisplayed
 };
 export type ThenStep = keyof typeof getStartThenStepMappings;
 

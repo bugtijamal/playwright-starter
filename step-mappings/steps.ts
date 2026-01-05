@@ -7,3 +7,9 @@ export{default as checkElementWithXxxHeadingDisplayed} from "../steps/check-xxx-
 export{default as checkElementWithXxxLinkgDisplayed} from "../steps/check-xxx-link-element-displayed";
 export {default as clickElementXxxClassAndXxxText} from "../steps/click-on-element-with-xxx-class-and-xxx-text";
 export {default as clickElementWithXxxText} from "../steps/click-element-with-xxx-text";
+export {default as clickOnTheXxxLinkElement} from "../steps/click-on-the-xxx-link-element";
+export {default as clickXxxHeadingElement} from "../steps/click-xxx-heading-element";
+export {default as fillXxxInputByLable} from "../steps/fill-xxx-input-by-lable";
+export {default as fillXxxOntoxxxElementByName} from "../steps/type-xxx-onto-xxx-element-by-name";
+export {default as selectXxxOptionInXxxSelectByName} from "../steps/select-xxx-option-from-xxx-select";
+export {default as checkTheElementWithXxxTextIsDisplayed} from "../steps/check-the-element-with-xxx-text-is-displayed";

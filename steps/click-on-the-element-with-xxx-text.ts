@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
 import { extractfromVarialble } from "../functions/extract-from-variable";
-import { clickElementLinkByText } from "../functions/click-element-link-by-text";
+import { clickExxElementMenuLinkText } from "../functions/click-on-xxx-element-menu-link-text";
 import { getElementByText } from "../selectors/playwright-selectors";
 
 /**
@@ -9,5 +9,5 @@ import { getElementByText } from "../selectors/playwright-selectors";
 
 export default async(page:Page,stepName:string):Promise<void> => {
 const text = extractfromVarialble(stepName);
-await clickElementLinkByText(page,getElementByText(text))
+await clickExxElementMenuLinkText(page,getElementByText(text))
 }

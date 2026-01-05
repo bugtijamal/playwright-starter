@@ -1,48 +1,32 @@
-import { test, Page } from '@playwright/test';
+
+
 import { getCurrentConfig } from '../config/playwright-config';
-import { createPageForSteps, then, when } from '../step-runner';
+import{test} from '../features/globalFixture/globalFixture';
+import { userLogins } from '../functions/userLogin';
+
 /**
  * @feature
  */
-// let page: Page;
 test.describe('open playwright',()=>{
 const config = getCurrentConfig();
-test.beforeEach(async ({ page}) => {
-  // const context = await browser.newContext();
-  // page = await context.newPage();
-  await createPageForSteps(page);
+test.beforeEach(async ({ page }) => {
   if (config.env?.url !== undefined) {
-    await page.goto(config.env.url, { waitUntil: 'load' });
+    // await page.goto(config.env?.url, { waitUntil: 'load' });
+    await userLogins(page,'practice',config.env?.url as string);
   }
-  
 });
 
-test('scenario open click on start playwright 1', async()=>{
- await when("Click on the 'navbar__brand' button");
- await then("Click on the button with 'Get started' button");
- await then("Click on the button with 'Installation' text");
- await then("Click on the button with 'Actions' text");
-})
 
-test('scenario open click on start playwright 2', async()=>{
- await when("Click on the 'navbar__brand' button");
- await then("Click on the button with 'Get started' button");
- await then("Click on the button with 'Installation' text");
- await then("Click on the button with 'Actions' text");
-})
-
-test('scenario open click on start playwright 3', async()=>{
- await when("Click on the 'navbar__brand' button");
- await then("Click on the button with 'Get started' button");
- await then("Click on the button with 'Installation' text");
- await then("Click on the button with 'Actions' text");
-})
-
-test('scenario open click on start playwright 4', async()=>{
- await when("Click on the 'navbar__brand' button");
- await then("Click on the button with 'Get started' button");
- await then("Click on the button with 'Installation' text");
- await then("Click on the button with 'Actions' text");
+test('scenario open click on start practice expanding testing', async()=>{
+  await then("Click on the 'examples-dropdown' elemet");
+  await then("Click on the 'Examples' button");
+  await when("Click on the 'Form Validation' heading element");
+  await then("Type 'Jamal' into the 'Contact Name'");
+  await then("Type '014-5651441' into the 'Contact number'");
+  await then("Type '2026-12-05' into the 'pickupdate'");
+  await when("Select 'cash on delivery' option in the 'payment' select by name");
+  await then("Click on the 'Register' button");
+  await then("Check the element with 'Thank you for validating your ticket' text is displayed");
 })
 
 })
